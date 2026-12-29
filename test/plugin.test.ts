@@ -18,8 +18,8 @@ const setup = (n: number) =>
   });
 const answer = (id: string) => ({
   identified: true, inScope: "yes", scopeNote: "", summary: `About ${id}.`, note: "Fine.", cons: [],
-  pros: [{ text: "Real", sourceUrls: [`https://real.example/${id}`] }, { text: "Invented", sourceUrls: ["https://fake.example/x"] }],
-  facts: [{ name: "price", status: "found", value: "$5", sourceUrls: [`https://www.real.example/${id}/`], stale: false }],
+  pros: [{ text: "Real", basis: "several", sourceUrls: [`https://real.example/${id}`] }, { text: "Invented", basis: "one", sourceUrls: ["https://fake.example/x"] }],
+  facts: [{ name: "price", status: "found", value: "$5", sourceUrls: [`https://www.real.example/${id}/`], stale: false, basis: "official" }],
 });
 /** A transcript like the ones Claude Code writes for a workflow agent. */
 const transcript = (prompt: string, url: string) =>

@@ -49,8 +49,8 @@ function fake(w: World): Search {
       [DossierSchema, "dossier", () => {
         const name = /Candidate: (.*)/.exec(o.prompt)![1]!;
         return {
-          identified: true, inScope: "yes", scopeNote: "", summary: name, note: "", pros: [{ text: "p", sourceUrls: [PAGE] }, { text: "invented", sourceUrls: ["https://no.example"] }], cons: [],
-          facts: [{ name: "Price", status: "found", value: "$1", sourceUrls: [PAGE], stale: false }, { name: "Size", status: "found", value: "big", sourceUrls: ["https://no.example"], stale: false }],
+          identified: true, inScope: "yes", scopeNote: "", summary: name, note: "", pros: [{ text: "p", basis: "several", sourceUrls: [PAGE] }, { text: "invented", basis: "one", sourceUrls: ["https://no.example"] }], cons: [],
+          facts: [{ name: "Price", status: "found", value: "$1", sourceUrls: [PAGE], stale: false, basis: "official" }, { name: "Size", status: "found", value: "big", sourceUrls: ["https://no.example"], stale: false, basis: "official" }],
           ...w.dossier?.(name),
         };
       }],

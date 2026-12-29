@@ -81,11 +81,15 @@ export const FactsSchema = z.object({
   facts: z.array(z.object({ name: z.string(), essential: z.boolean().describe("True if this person couldn't choose sensibly without it.") })),
 });
 
-const PointSchema = z.object({ text: z.string().describe("One specific point in a short sentence."), sourceUrls: z.array(z.string()) });
+const BasisSchema = z
+  .enum(["official", "several", "one"])
+  .describe("official = a specification, listing, price or rating anyone could look up; several = at least two independent sources each say it; one = a single reviewer or owner says it.");
+const PointSchema = z.object({ text: z.string().describe("One specific point in a short sentence."), basis: BasisSchema, sourceUrls: z.array(z.string()) });
 export const DossierSchema = ProbeSchema.extend({
+  facts: z.array(ProbeSchema.shape.facts.element.extend({ basis: BasisSchema })),
   inScope: z.enum(["yes", "no", "unclear"]).describe("Whether it fits the scope and its filters. no = search results clearly show it doesn't."),
   scopeNote: z.string().describe("Why it doesn't or may not fit, or an empty string."),
-  summary: z.string().describe("Two or three neutral sentences on what it is and who it suits, using only what you found."),
+  summary: z.string().describe("Two or three neutral sentences on what it is and who it suits, using only what you found. Leave out anything only one person reports."),
   pros: z.array(PointSchema).describe("Up to 4 things reviewers or owners praise."),
   cons: z.array(PointSchema).describe("Up to 4 things reviewers or owners criticize."),
 });

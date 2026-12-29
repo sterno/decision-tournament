@@ -19875,6 +19875,10 @@ function bracketOf(t) {
   return { rounds, seeds, seededBy: t.rankings.length ? "ranking" : "wins", ties };
 }
 
+// ../src/evidence.ts
+var siteOf = (url2) => normalizeUrl(url2)?.split("/")[0] ?? url2;
+var basisOf = (claimed, urls) => claimed === "several" && new Set(urls.map(siteOf)).size < 2 ? "one" : claimed;
+
 // ../src/schemas.ts
 var SizingSchema = external_exports.object({
   understanding: external_exports.string().describe("One sentence: the decision being made and the current scope, in plain words."),
@@ -19939,11 +19943,13 @@ var CandidatesSchema = external_exports.object({
 var FactsSchema = external_exports.object({
   facts: external_exports.array(external_exports.object({ name: external_exports.string(), essential: external_exports.boolean().describe("True if this person couldn't choose sensibly without it.") }))
 });
-var PointSchema = external_exports.object({ text: external_exports.string().describe("One specific point in a short sentence."), sourceUrls: external_exports.array(external_exports.string()) });
+var BasisSchema = external_exports.enum(["official", "several", "one"]).describe("official = a specification, listing, price or rating anyone could look up; several = at least two independent sources each say it; one = a single reviewer or owner says it.");
+var PointSchema = external_exports.object({ text: external_exports.string().describe("One specific point in a short sentence."), basis: BasisSchema, sourceUrls: external_exports.array(external_exports.string()) });
 var DossierSchema = ProbeSchema.extend({
+  facts: external_exports.array(ProbeSchema.shape.facts.element.extend({ basis: BasisSchema })),
   inScope: external_exports.enum(["yes", "no", "unclear"]).describe("Whether it fits the scope and its filters. no = search results clearly show it doesn't."),
   scopeNote: external_exports.string().describe("Why it doesn't or may not fit, or an empty string."),
-  summary: external_exports.string().describe("Two or three neutral sentences on what it is and who it suits, using only what you found."),
+  summary: external_exports.string().describe("Two or three neutral sentences on what it is and who it suits, using only what you found. Leave out anything only one person reports."),
   pros: external_exports.array(PointSchema).describe("Up to 4 things reviewers or owners praise."),
   cons: external_exports.array(PointSchema).describe("Up to 4 things reviewers or owners criticize.")
 });
@@ -20218,7 +20224,7 @@ function applyResearch(r, out, logs) {
     const points = (list) => list.flatMap((p) => {
       const urls = real(p.sourceUrls);
       if (!urls.length) dropped++;
-      return urls.length ? { text: p.text, urls } : [];
+      return urls.length ? { text: p.text, urls, basis: basisOf(p.basis, urls) } : [];
     });
     r.dossiers[id] = {
       identified: d.identified,
@@ -20232,7 +20238,7 @@ function applyResearch(r, out, logs) {
         const f = matched[i];
         const urls = real(f?.sourceUrls ?? []);
         if (f && f.status !== "missing" && !urls.length) dropped++;
-        return f && f.status !== "missing" && urls.length ? { name, status: f.status, value: f.value, urls, stale: f.stale } : { name, status: "missing", value: "", urls: [], stale: false };
+        return f && f.status !== "missing" && urls.length ? { name, status: f.status, value: f.value, urls, stale: f.stale, basis: basisOf(f.basis, urls) } : { name, status: "missing", value: "", urls: [], stale: false };
       }),
       usd: mine.reduce((t, l) => t + l.usd, 0)
     };

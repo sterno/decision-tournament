@@ -28,6 +28,7 @@ export function Facts({ facts }: { facts: Fact[] }) {
             <strong className={f.status}>
               {STATUS[f.status]}
               {f.stale && f.status !== "missing" ? ", may be out of date" : ""}
+              {f.basis === "one" ? ", one person's account" : ""}
             </strong>
             {f.status !== "missing" && ` ${f.value}`}
             <Sources urls={f.urls} />
@@ -60,7 +61,8 @@ export function Dossier({ d }: { d: DossierData }) {
             <ul>
               {points.map((p) => (
                 <li key={p.text}>
-                  {p.text} <Sources urls={p.urls} />
+                  {p.text}
+                  {p.basis === "one" && <span className="quiet"> (one person&apos;s account)</span>} <Sources urls={p.urls} />
                 </li>
               ))}
             </ul>

@@ -28,7 +28,7 @@ End with one short line: they can add filters, say what matters most, name anyth
 
 Then run at least one more search per segment or maker group to catch what the first lists missed. Check each name against their limits where a quick search can settle it.
 
-The code drops anything that clearly fails a must-have, so only use limits they stated as firm. Everything else they care about is a priority. Add a fact for every must-have, one thing per fact, up to 12 in all.
+The code drops anything that clearly fails a must-have, so only use limits they stated as firm. Everything else they care about is a priority. Add a fact for every must-have, one thing per fact, up to 12 in all. If they gave their situation, such as group size, space or how they'll use it, add a fact on how well a candidate works in exactly that situation: "How well it plays with exactly 5", not only "Number of players".
 
 **Show the full list before any research,** even if they already said go ahead, because they haven't seen it yet. In one message:
 - every candidate by name, never "and others"

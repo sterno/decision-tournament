@@ -16,16 +16,20 @@ export interface Candidate {
   urls: string[];
   included: boolean;
 }
+/** What a claim rests on. Missing on runs saved before this was recorded. */
+export type Basis = "official" | "several" | "one";
 export interface Fact {
   name: string;
   status: "found" | "range" | "conflicting" | "missing";
   value: string;
   urls: string[];
   stale: boolean;
+  basis?: Basis;
 }
 export interface Point {
   text: string;
   urls: string[];
+  basis?: Basis;
 }
 export interface Dossier {
   identified: boolean;

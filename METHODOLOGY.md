@@ -120,6 +120,7 @@ In our 68-car test, the research cited 1,267 different pages, about 19 per car. 
 
 It has other benefits too:
 
+- **It gives you a good shortlist.** The winner is one answer. Much of the value is in the finalists: a handful of well-researched options, with their trade-offs, for you to apply your own judgment to.
 - **It widens the search.** You may find a good option you'd never have thought to ask about.
 - **You can check it.** You see the full list, what was left out and why, the links behind the research, and the reason for each match.
 - **It shows what isn't known.** Gaps are listed instead of being smoothed over.
@@ -133,11 +134,15 @@ Roundups still play a part here, too. They're often how the list of candidates g
 
 ### What our tests suggest
 
-These come from a handful of runs, all about electric cars:
+These come from a handful of runs, about electric cars and family board games:
 
 - **Results are fairly repeatable, but close calls aren't.** We judged the same 68-car research twice. 123 of the 132 matches had the same winner, but the top two cars swapped places. Treat a narrow win as a tie.
+- **The finalists held up better than their order.** We researched the 68 cars twice from scratch. Each time, 21 cars were left after the must-haves, and 11 of the 12 finalists were the same. But when the same two cars met in both finals, the winner differed about 4 times in 10.
 - **The research matters more than the matches.** The car ranked first before the final went on to win in three of four judgings, and tied for the most wins in the other. The matches mostly showed how close it was.
 - **There are always gaps.** About three quarters of the facts were found with a source (629 of 816).
+- **One striking claim could carry a winner.** In a board game run, one reviewer's "over 50 plays" was cited in 18 of the winner's 21 wins, and in 18 of 20 when we judged it again. We now label claims that rest on one person and tell the judges not to let them decide. We researched the same 12 finalists again and judged them twice: no match cited a play count, and that game fell from first to mid-table. One criticism can still come up in match after match.
+- **That change isn't a clear win everywhere.** Judging the same car research twice gave the same match winner 123 and 122 times out of 132 under the old rules, and 112 and 114 under the new ones. We kept it because it stops one person's story from deciding, not because it makes results steadier.
+- **Sonnet researches better than Haiku, but we kept Haiku.** On the same 12 board games, Sonnet left fewer gaps and overstated less: 3% of the claims we checked, against 13%. The same game came first with either one, though it tied for first in one Haiku run. Sonnet's tokens cost about 15 times as much for that step, which we didn't think was worth it.
 
 ## Garbage in, garbage out
 
@@ -171,6 +176,8 @@ In one test on local car dealers, the first five averaged 62% of the key facts, 
 - It researches five candidates first and grades the information as good, usable or poor.
 - It marks facts as missing, conflicting or possibly out of date, and the judges see those marks.
 - It drops claims whose links didn't come from a search.
+- It labels claims that rest on one person's account, and judges are told not to let those decide a match. A claim only counts as having several sources if its links come from at least two websites.
+- It looks for how an option does in your exact situation, such as with five players, not only whether it's possible.
 
 None of this can turn bad sources into good ones. The grade measures **how much** was found with a source, not whether it's **true**. One old review can count as "found".
 

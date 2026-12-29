@@ -5,8 +5,9 @@ import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import {
   bracketOf, dossierQuality, eligible, included, MAX_FIELD, nameOf, PILOT_SIZE, playable, RANKINGS, standings, unresearched,
-  type Run, type Tournament,
+  type Basis, type Run, type Tournament,
 } from "../../src/run-model.ts";
+import { basisOf } from "../../src/evidence.ts";
 import { isSupported } from "../../src/quality.ts";
 import { DossierSchema, LimitsSchema, MatchSchema, RankingSchema, VerdictSchema } from "../../src/schemas.ts";
 import type { Outcome, Plan } from "./engine.ts";
@@ -230,11 +231,11 @@ export function applyResearch(r: Run, out: Extract<Outcome, { kind: "research" }
     const names = r.brief!.facts.map((f) => f.name);
     const matched = matchFacts(names, d.facts);
     const real = (list: string[]) => list.filter((u) => /^https?:\/\//.test(u) && isSupported([u], seen));
-    const points = (list: { text: string; sourceUrls: string[] }[]) =>
+    const points = (list: { text: string; basis: Basis; sourceUrls: string[] }[]) =>
       list.flatMap((p) => {
         const urls = real(p.sourceUrls);
         if (!urls.length) dropped++;
-        return urls.length ? { text: p.text, urls } : [];
+        return urls.length ? { text: p.text, urls, basis: basisOf(p.basis, urls) } : [];
       });
     r.dossiers[id] = {
       identified: d.identified,
@@ -248,7 +249,7 @@ export function applyResearch(r: Run, out: Extract<Outcome, { kind: "research" }
         const f = matched[i];
         const urls = real(f?.sourceUrls ?? []);
         if (f && f.status !== "missing" && !urls.length) dropped++;
-        return f && f.status !== "missing" && urls.length ? { name, status: f.status, value: f.value, urls, stale: f.stale } : { name, status: "missing", value: "", urls: [], stale: false };
+        return f && f.status !== "missing" && urls.length ? { name, status: f.status, value: f.value, urls, stale: f.stale, basis: basisOf(f.basis, urls) } : { name, status: "missing", value: "", urls: [], stale: false };
       }),
       usd: mine.reduce((t, l) => t + l.usd, 0),
     };
