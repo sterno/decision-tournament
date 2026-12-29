@@ -89,3 +89,7 @@ npm run typecheck && npm run lint && npm test && npm run build
 The plugin is in `plugin/`. Run `npm run build:plugin` after changing `plugin/src/` or the web app code it shares, and commit the rebuilt `plugin/scripts/`.
 
 To run the plugin from your copy of the code, run `claude plugin marketplace add "$PWD"` in place of the first install command. It's read from that folder, so keep the folder where it is. New sessions pick up changes.
+
+## License
+
+[MIT](LICENSE). The plugin also includes code and a font from others, under the licenses in `plugin/scripts/`.

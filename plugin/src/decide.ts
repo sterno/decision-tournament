@@ -304,7 +304,14 @@ export function page(dir: string): string {
   if (!r.tournament?.verdict) throw new Error("The tournament hasn't finished yet.");
   const part = (name: string) => fs.readFileSync(path.join(HERE, name), "utf8");
   const title = r.scope.decision.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  // The page contains other people's code and font, so their notices travel with it.
+  const notices = ["../LICENSE", "THIRD-PARTY-LICENSES.txt", "ARCHIVO-LICENSE.txt"].map((f) => part(f).trim()).join("\n\n---\n\n");
   const html = `<!doctype html>
+<!--
+Made with Decision Tournament. License notices for the code and font in this page:
+
+${notices.replace(/--(!?)>/g, "-- $1>")}
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">

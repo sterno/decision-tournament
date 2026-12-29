@@ -86,7 +86,10 @@ test("a whole run, from pilot to page", async () => {
   assert.equal(standings(t)[0]!.id, "c16");
   assert.equal(standings(t)[0]!.wins, 22);
   assert.equal(stepFor(r, false), null);
-  assert.match(fs.readFileSync(page(dir), "utf8"), /Which one\?/);
+  const html = fs.readFileSync(page(dir), "utf8");
+  assert.match(html, /Which one\?/);
+  const notices = html.slice(html.indexOf("<!--"), html.indexOf("-->"));
+  for (const owner of ["sterno", "Meta Platforms", "Colin McDonnell", "Archivo Project"]) assert.ok(notices.includes(owner), owner);
 });
 
 test("matches that go missing are asked for again, and an unfinished tournament carries on", async () => {
