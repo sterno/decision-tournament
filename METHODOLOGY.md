@@ -71,7 +71,7 @@ flowchart TD
     class C1,C2,C3,C4 code
 ```
 
-Blue boxes are code, white boxes are AI agents, and cylinders are information.
+Blue boxes are code, the other boxes are AI agents, and cylinders are information.
 
 | Step | Agents | Model | What each one gets |
 |---|---|---|---|
