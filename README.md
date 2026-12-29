@@ -16,6 +16,25 @@ There are two ways to use it:
 | **You work in** | A Claude Code conversation | A page in your browser |
 | **You get** | A results page saved as a file | The same results in the app |
 
+## Know the costs first
+
+**This can use a lot of your Claude plan or API credits, quickly.** Every candidate gets its own AI agent, which runs up to 9 web searches at the standard setting. More agents then compare the results. A big list can mean hundreds of agents.
+
+| Candidates | Agents, up to | Usage at API prices |
+|---|---|---|
+| 14 | 42 | about $3 (one run) |
+| 68 | 100 | about $11 (one run) |
+| 200, the most allowed | 243 | roughly $30 (an estimate, never tested) |
+
+These are for the plugin, and leave out the conversation that guides you through it. Your own runs could cost more, depending on the topic and how much there is to read.
+
+- **On a Claude plan**, a run counts against your usage limits and can use up a large share of them. If you have paid extra usage turned on, it can go past your plan and cost real money.
+- **With an API key**, you pay for all of it.
+
+Both versions try to warn you. They show how many candidates there are, research only five at first, report what that used, and ask before doing the rest. But the warnings are estimates, and **the plugin has no spending limit** that stops a run partway. The web app has limits, but can go slightly over them.
+
+To keep it small, narrow the list before you say go. Try 10 to 20 candidates the first time. You can stop a plugin run that's in progress from `/workflows`.
+
 ## Use the plugin
 
 In a terminal:
@@ -35,7 +54,6 @@ This also installs it for the Code tab of the Claude desktop app on the same com
 ```
 
 - **Pro plans:** first turn on **Dynamic workflows** in `/config`. The plugin uses them to run its research.
-- **Usage:** a decision with 68 cars used about as much as $11 of API credits. Fewer candidates use less, and it stops to ask after the first five. If you have paid extra usage turned on, a large run can go past your plan and cost money.
 - **Billing:** run `/status` in a terminal session first. If it shows API billing instead of your Claude plan, run `/login`, or the run will be charged to that API account.
 - **Your results** are saved in a new folder where you started Claude Code. Open `result.html` to see the winner and the bracket.
 - **Changing your mind:** you can add candidates after a decision has started. Finished research is kept, and any tournament is played again with everyone in it.
@@ -68,6 +86,8 @@ npm run scope -- "Which board game should we buy for family game night?"
 Type `help` inside the loop for commands.
 
 ## How it decides
+
+For the reasoning behind this, with diagrams and the limits of the approach, see [METHODOLOGY.md](METHODOLOGY.md).
 
 Both versions share the same judging rules. A field can have up to 200 candidates.
 
