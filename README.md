@@ -20,16 +20,20 @@ There are two ways to use it:
 
 **This can use a lot of your Claude plan or API credits, quickly.** Every candidate gets its own AI agent, which runs up to 9 web searches at the standard setting. More agents then compare the results. A big list can mean hundreds of agents.
 
-| Candidates | Agents, up to | Usage at API prices |
-|---|---|---|
-| 14 | 42 | about $3 (one run) |
-| 68 | 100 | about $11 (one run) |
-| 200, the most allowed | 243 | roughly $30 (an estimate, never tested) |
+At API prices, you pay for two things: the **tokens** the agents read and write, and **each web search**. For big lists, the searches can cost more than the tokens.
 
-These are for the plugin, and leave out the conversation that guides you through it. Your own runs could cost more, depending on the topic and how much there is to read.
+| Candidates | Agents, up to | Tokens | Web searches | Total |
+|---|---|---|---|---|
+| 14 (one run) | 42 | $1.70 | $1.20 | about $3 |
+| 68 (one run) | 100 | $5 | $6 | about $11 |
+| 200, the most allowed (an estimate, never tested) | 243 | $13 | $17 | roughly $30 |
+
+**These figures use Anthropic's API prices from December 2026**, when web searches cost $10 per 1,000. Prices change, so check [current pricing](https://platform.claude.com/docs/en/about-claude/pricing) before a big run.
+
+They're for the plugin, and leave out the conversation that guides you through it. Your own runs could cost more, depending on the topic and how much there is to read.
 
 - **On a Claude plan**, a run counts against your usage limits and can use up a large share of them. If you have paid extra usage turned on, it can go past your plan and cost real money.
-- **With an API key**, you pay for all of it.
+- **With an API key**, you pay for all of it, tokens and searches.
 
 Both versions try to warn you. They show how many candidates there are, research only five at first, report what that used, and ask before doing the rest. But the warnings are estimates, and **the plugin has no spending limit** that stops a run partway. The web app has limits, but can go slightly over them.
 
