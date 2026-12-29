@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision Tournament</title>
+<meta name="description" content="Research every option on your list, then play them off against each other. A free Claude Code plugin.">
+<meta property="og:title" content="Decision Tournament">
+<meta property="og:description" content="Research every option on your list, then play them off against each other.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sterno.github.io/decision-tournament/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230b4f8a'/%3E%3Cpath d='M8 5v8h16V5M16 13v6' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Crect x='9' y='19' width='14' height='8' rx='2' fill='%23ffd84d'/%3E%3C/svg%3E">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="blue">
+  <header class="top">
+    <strong>Decision Tournament</strong>
+    <a href="https://github.com/sterno/decision-tournament">GitHub</a>
+  </header>
+  <main>
+  <section class="hero">
+    <h1>Too many options? Make them play for it.</h1>
+    <div>
+      <p>Decision Tournament researches every option on your list, drops the ones that break your rules, and plays the best against each other until one wins. Here’s a real run: 50 board games, one made-up family of five.</p>
+      <a class="cta" href="#run">Run your own</a>
+    </div>
+  </section>
+
+  <section class="story" aria-label="How 50 board games became one">
+    <svg class="lines" aria-hidden="true"><defs><clipPath id="shown"><rect width="100%" height="0"/></clipPath></defs><g clip-path="url(#shown)"></g></svg>
+    <div class="shelf" aria-hidden="true"></div>
+    <div class="bar">
+      <p class="count"><b>50</b>left</p>
+      <select id="follow" aria-label="Follow a game"><option value="">Follow a game</option></select>
+      <p class="fate" aria-live="polite"></p>
+    </div>
+
+    <div class="step rule first">
+      <div class="words">
+        <h2>First, research all 50</h2>
+        <p>Each game gets its own AI agent. It searches the web for the same nine facts, such as player count, price and what families complain about. Any claim without a link from its own searches is thrown out.</p>
+        <p>This run cited 722 different pages.</p>
+      </div>
+    </div>
+    <div class="step rule">
+      <div class="words">
+        <h2>13 games can’t seat five</h2>
+        <p>Your must-haves come first. A game that clearly breaks one is out, however good it is.</p>
+        <ul class="names" data-out="players"></ul>
+      </div>
+      <p class="gate" data-gate="players">Plays five people</p>
+    </div>
+    <div class="step rule">
+      <div class="words">
+        <h2>5 are for older kids</h2>
+        <p>When sources disagree about a rule, the game stays in.</p>
+        <ul class="names" data-out="age"></ul>
+      </div>
+      <p class="gate" data-gate="age">Works for an 8-year-old</p>
+    </div>
+    <div class="step rule">
+      <div class="words">
+        <h2>All 32 left fit in an hour</h2>
+      </div>
+      <p class="gate" data-gate="time">Takes an hour or less</p>
+    </div>
+    <div class="step rule">
+      <div class="words">
+        <h2>20 miss the top 12</h2>
+        <p>The AI ranks all 32 against what this family cares about: fun for every age, quick to learn, little waiting. It does that three times, in a different order each time, and the best 12 on average go through.</p>
+        <ul class="names" data-out="rank"></ul>
+      </div>
+      <p class="gate" data-gate="rank">Ranks in the top 12</p>
+    </div>
+    <div class="step rank">
+      <div class="words">
+        <h2>12 make the bracket</h2>
+        <p>The top four skip the first round.</p>
+      </div>
+      <div class="seats"></div>
+    </div>
+    <div class="step cup">
+      <div class="words rounds">
+        <p>Every pair meets twice, with the order swapped, so being listed first can’t decide it. Pick a match to see why it went that way.</p>
+        <div class="judge" aria-live="polite"></div>
+      </div>
+      <div class="knockout"></div>
+    </div>
+  </section>
+
+  <section class="after">
+    <div>
+      <h2>Captain Flip wins, just barely</h2>
+      <p>It has simple rules, short turns and games of about 20 minutes. But it and Sushi Go Party! won one match each, and total wins settled it, 21 to 20. The result tells you when it’s that close.</p>
+      <a class="cta" href="example.html">See the full result</a>
+    </div>
+    <div>
+      <h3>It also tells you what to watch out for</h3>
+      <ul>
+        <li>Several reviewers call it light. A 13-year-old might want more.</li>
+        <li>The price depends heavily on who’s selling it.</li>
+        <li>Five players is the limit, so there’s no seat for a guest.</li>
+      </ul>
+    </div>
+  </section>
+  </main>
+</div>
+
+<section class="band wash">
+  <div class="pair">
+    <div class="plain">
+      <h2>The bracket is the short version</h2>
+      <p>All 12 finalists play each other, twice. That’s 132 matches, and this is every one of them. Each row shows who that game beat.</p>
+      <p>The bracket is drawn from these matches, so a strong game that meets the winner early doesn’t disappear from view.</p>
+      <div class="key"><span><i></i>Won both</span><span><i class="half"></i>Won one each</span><span><i class="none"></i>Lost both</span></div>
+    </div>
+    <table class="grid" aria-label="Wins by each finalist against each other finalist, with total wins out of 22"><tbody></tbody></table>
+  </div>
+</section>
+
+<section class="band" id="run">
+  <div class="pair">
+    <div class="plain">
+      <h2>Run your own</h2>
+      <p>It’s a free, open source plugin for Claude Code, and it runs on your own paid Claude plan. It works for anything with a list of candidates: cars, resorts, laptops, schools.</p>
+      <p>You’ll need Claude Code and Node 20 or later. On a Pro plan, first turn on Dynamic workflows in <code>/config</code>.</p>
+      <p>Prefer a page in your browser? There’s a <a href="https://github.com/sterno/decision-tournament#use-the-web-app">web app</a> you can run on your computer with a Claude API key.</p>
+    </div>
+    <ol class="install">
+      <li><h3>In a terminal, add it and install it</h3>
+        <div class="cmd"><code>claude plugin marketplace add sterno/decision-tournament</code><button type="button" aria-label="Copy the first command">Copy</button></div>
+        <div class="cmd"><code>claude plugin install decision-tournament@decision-tournament</code><button type="button" aria-label="Copy the second command">Copy</button></div>
+      </li>
+      <li><h3>In a new Claude Code session, say what you’re deciding</h3>
+        <div class="cmd"><code>/decision-tournament:decide Which board game should we buy?</code><button type="button" aria-label="Copy the starting line">Copy</button></div>
+      </li>
+      <li><h3>Agree on the list, then let it run</h3>
+        <p>You see every option by name before any research starts. It researches five first and tells you how good the information is, then asks before doing the rest.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band wash">
+  <div class="pair">
+    <div class="plain">
+      <h2>It can use a lot of your plan, fast</h2>
+      <p>Every option gets its own agent, and every agent searches the web. The plugin has no spending limit, so start with 10 to 20 options.</p>
+      <p>On a Claude plan, a run counts against your usage limits. This is what our own runs came to at Anthropic’s December 2026 API prices, including web searches but not the conversation that guides you. Yours could cost more. <a href="https://github.com/sterno/decision-tournament#know-the-costs-first">More about costs</a></p>
+    </div>
+    <div class="scroll">
+      <table class="costs">
+        <thead><tr><th scope="col">Options</th><th scope="col">Agents</th><th scope="col">At API prices</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">14</th><td>up to 42</td><td class="big">about $3</td></tr>
+          <tr class="this"><th scope="row">50, the run above</th><td>81</td><td class="big">$5.54</td></tr>
+          <tr><th scope="row">68</th><td>up to 100</td><td class="big">about $11</td></tr>
+          <tr><th scope="row">200, the most allowed (estimate, never tested)</th><td>up to 243</td><td class="big">roughly $30</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="pair">
+    <div class="plain"><h2>It’s only as good as what’s on the web</h2></div>
+    <div class="plain">
+      <p>The agents read search results, and those include marketing, outdated prices and pages written to rank well. A link proves a claim was published somewhere. It doesn’t prove the claim is true.</p>
+      <p>We also haven’t shown that a tournament picks better than asking an AI once. What it gives you is research on every option and a reason for every one that lost. Check the facts that matter before you spend real money.</p>
+      <p><a href="https://github.com/sterno/decision-tournament/blob/main/METHODOLOGY.md">Read how it works and where it falls short</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a href="https://github.com/sterno/decision-tournament">Code on GitHub</a>
+  <a href="https://github.com/sterno/decision-tournament/blob/main/LICENSE">MIT License</a>
+  <a href="ARCHIVO-LICENSE.txt">Font license</a>
+</footer>
+<script src="run.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
