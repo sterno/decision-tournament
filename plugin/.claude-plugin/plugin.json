@@ -1,0 +1,6 @@
+{
+  "name": "decision-tournament",
+  "version": "0.1.0",
+  "description": "Research every option for a decision, then run a tournament to pick a winner, on your own Claude plan.",
+  "author": { "name": "sterno" }
+}

@@ -1,0 +1,10 @@
+node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
+sessions
+.env*
+.DS_Store
+# Personal runs and experiments
+ev-decision
+experiments
